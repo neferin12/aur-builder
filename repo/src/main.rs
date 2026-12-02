@@ -181,22 +181,28 @@ async fn download(storage: &Storage, key: &str, path: &Path, limit: u64) -> Resu
         .get(storage.sign("GET", key, 900, false)?)
         .send()
         .await
-        .map_err(|_| "storage download failed")?;
+        .map_err(|error| format!("storage request for {key} failed: {}", error.without_url()))?;
     if !response.status().is_success() {
-        return Err("storage download failed".into());
+        return Err(format!("storage request for {key} returned {}", response.status()).into());
     }
     let mut stream = response.bytes_stream();
     let mut size = 0u64;
     let mut file = tokio::fs::File::create(path).await?;
     use tokio::io::AsyncWriteExt;
     while let Some(chunk) = stream.next().await {
-        let chunk = chunk.map_err(|_| "storage stream failed")?;
+        let chunk = chunk.map_err(|error| {
+            format!(
+                "storage stream for {key} failed after {size} bytes: {}",
+                error.without_url()
+            )
+        })?;
         size += chunk.len() as u64;
         if size > limit {
             return Err(invalid("artifact size limit exceeded"));
         }
         file.write_all(&chunk).await?;
     }
+    file.flush().await?;
     Ok(())
 }
 async fn upload(storage: &Storage, key: &str, path: &Path) -> Result<(), Error> {
@@ -373,6 +379,8 @@ async fn ingest(
         })?;
         packages.push(name);
     }
+    drop(archive);
+    std::fs::remove_file(&bundle)?;
     if packages.is_empty() {
         return Err(invalid("empty bundle"));
     }
@@ -400,7 +408,9 @@ async fn ingest(
         if let Some(previous) = old.files.get(name) {
             let previous_path = dir.join("previous-package");
             download(&app.storage, previous, &previous_path, limit).await?;
-            if file_hash(&previous_path)? != file_hash(&dir.join(name))? {
+            let previous_hash = file_hash(&previous_path)?;
+            tokio::fs::remove_file(&previous_path).await?;
+            if previous_hash != file_hash(&dir.join(name))? {
                 return Err(invalid(
                     "package filename already published with different bytes; increase pkgrel",
                 ));
