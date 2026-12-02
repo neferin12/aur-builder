@@ -6,6 +6,8 @@ export default defineNuxtConfig({
   devtools: { enabled: false },
   modules: ['@primevue/nuxt-module'],
   css: ['primeicons/primeicons.css', '~/assets/main.css'],
+  // Nuxt's async transform imports unctx by absolute path in SSR.
+  vite: { ssr: { noExternal: ['unctx'] } },
   primevue: { components: { include: ['Button', 'Card', 'Checkbox', 'Column', 'DataTable', 'InputText', 'Message', 'Select', 'Tag', 'Textarea'] }, importTheme: { from: fileURLToPath(new URL('./theme.ts', import.meta.url)) } },
   nitro: {
     preset: 'node-server', esbuild: { options: { target: 'es2022' } },

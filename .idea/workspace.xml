@@ -26,9 +26,7 @@
     </cargoProject>
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="30df73c6-6061-4a44-ad67-d8c0fc6fb8e8" name="Changes" comment="fix: security hardening">
-      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-    </list>
+    <list default="true" id="30df73c6-6061-4a44-ad67-d8c0fc6fb8e8" name="Changes" comment="build: sync package databases before installs" />
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -47,7 +45,6 @@
   </component>
   <component name="EmbeddingIndexingInfo">
     <option name="cachedIndexableFilesCount" value="3532" />
-    <option name="fileBasedEmbeddingIndicesEnabled" value="true" />
   </component>
   <component name="ExecutionTargetManager" SELECTED_TARGET="RsBuildProfile:dev" />
   <component name="FileTemplateManagerImpl">
@@ -126,23 +123,23 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0031291792093344" />
-      <entry key="MS500" value="1.3158545517748732" />
-      <entry key="S2" value="1.8801698134034195" />
-      <entry key="S5" value="2.334131394444877" />
-      <entry key="S10" value="2.6095955871050855" />
-      <entry key="S30" value="2.896278142801197" />
-      <entry key="S60" value="3.8727465962489593" />
-      <entry key="M2" value="8.395551409921538" />
-      <entry key="M5" value="29.56457158765545" />
-      <entry key="M10" value="65.66442230952485" />
-      <entry key="M15" value="90.58553230423036" />
-      <entry key="M30" value="128.2666286244098" />
-      <entry key="H1" value="154.20437299150746" />
-      <entry key="H2" value="176.07322622429643" />
-      <entry key="H4" value="227.94109835225558" />
-      <entry key="D1" value="623.8474236274791" />
-      <entry key="W1" value="896.4524883212102" />
+      <entry key="MS100" value="1.0" />
+      <entry key="MS500" value="1.0" />
+      <entry key="S2" value="1.00000000002126" />
+      <entry key="S5" value="1.0001173286880995" />
+      <entry key="S10" value="1.0214030352577503" />
+      <entry key="S30" value="1.7051248972070465" />
+      <entry key="S60" value="3.072595815062137" />
+      <entry key="M2" value="7.126724754713013" />
+      <entry key="M5" value="26.758559814145684" />
+      <entry key="M10" value="62.19887647617016" />
+      <entry key="M15" value="87.50862442304448" />
+      <entry key="M30" value="126.63265867261391" />
+      <entry key="H1" value="154.0072430081549" />
+      <entry key="H2" value="176.81539857152933" />
+      <entry key="H4" value="229.1265117692653" />
+      <entry key="D1" value="625.4763285412963" />
+      <entry key="W1" value="898.3763267401586" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -164,23 +161,23 @@
       <entry key="W1" value="0.0" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9592641193252643" />
-      <entry key="MS500" value="0.9922717617013513" />
-      <entry key="S2" value="1.2507821676422681" />
-      <entry key="S5" value="1.8721776586300112" />
-      <entry key="S10" value="2.3205726245521223" />
-      <entry key="S30" value="2.783680556084356" />
-      <entry key="S60" value="3.814011670505064" />
-      <entry key="M2" value="8.3650890325635" />
-      <entry key="M5" value="29.550690835663364" />
-      <entry key="M10" value="65.65573616606147" />
-      <entry key="M15" value="90.5788711880481" />
-      <entry key="M30" value="128.26261077694195" />
-      <entry key="H1" value="154.20212165051458" />
-      <entry key="H2" value="176.07201805749773" />
-      <entry key="H4" value="227.94042522515355" />
-      <entry key="D1" value="623.8472344573255" />
-      <entry key="W1" value="896.4524546469139" />
+      <entry key="MS100" value="3.793413561606016E-7" />
+      <entry key="MS500" value="0.05197638114843164" />
+      <entry key="S2" value="0.47747595897103245" />
+      <entry key="S5" value="0.7441131131195518" />
+      <entry key="S10" value="0.8821529231771715" />
+      <entry key="S30" value="1.6356063774998737" />
+      <entry key="S60" value="3.022014541899888" />
+      <entry key="M2" value="7.093642545948003" />
+      <entry key="M5" value="26.741441303513398" />
+      <entry key="M10" value="62.18816668797211" />
+      <entry key="M15" value="87.50050272613137" />
+      <entry key="M30" value="126.62783579940816" />
+      <entry key="H1" value="154.00456376995243" />
+      <entry key="H2" value="176.81396890602775" />
+      <entry key="H4" value="229.1257259473316" />
+      <entry key="D1" value="625.4761202949612" />
+      <entry key="W1" value="898.3762903273326" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -195,55 +192,56 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent">{
-  &quot;keyToString&quot;: {
-    &quot;Cargo.All Tests.executor&quot;: &quot;Run&quot;,
-    &quot;Cargo.Build `Run notifier`.executor&quot;: &quot;Run&quot;,
-    &quot;Cargo.Build `Run server`.executor&quot;: &quot;Run&quot;,
-    &quot;Cargo.Run notifier.executor&quot;: &quot;Run&quot;,
-    &quot;Cargo.Run server.executor&quot;: &quot;Run&quot;,
-    &quot;Cargo.Run web.executor&quot;: &quot;Run&quot;,
-    &quot;Cargo.Run worker.executor&quot;: &quot;Run&quot;,
-    &quot;CidrDebugProfileConversion&quot;: &quot;true&quot;,
-    &quot;Docker.docker-compose.yaml.rabbitmq: Compose Deployment.executor&quot;: &quot;Run&quot;,
-    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.MCP Project settings loaded&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.rust.reset.selective.auto.import&quot;: &quot;true&quot;,
-    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
-    &quot;SHELLCHECK.PATH&quot;: &quot;/home/julian/.local/share/JetBrains/RustRover2025.1/Shell Script/shellcheck&quot;,
-    &quot;codeWithMe.voiceChat.enabledByDefault&quot;: &quot;false&quot;,
-    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
-    &quot;copilot.chat.legacySessionMetadata.migrated&quot;: &quot;true&quot;,
-    &quot;dart.analysis.tool.window.visible&quot;: &quot;false&quot;,
-    &quot;git-widget-placeholder&quot;: &quot;feat/nuxt-webapp&quot;,
-    &quot;javascript.preferred.runtime.type.id&quot;: &quot;node&quot;,
-    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
-    &quot;last_opened_file_path&quot;: &quot;/workspaces/aur-builder&quot;,
-    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
-    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
-    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
-    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
-    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
-    &quot;npm.dev (1).executor&quot;: &quot;Run&quot;,
-    &quot;npm.dev.executor&quot;: &quot;Run&quot;,
-    &quot;org.rust.cargo.project.model.PROJECT_DISCOVERY&quot;: &quot;true&quot;,
-    &quot;org.rust.cargo.project.model.impl.CargoExternalSystemProjectAware.subscribe.first.balloon&quot;: &quot;&quot;,
-    &quot;org.rust.first.attach.projects&quot;: &quot;true&quot;,
-    &quot;settings.editor.selected.configurable&quot;: &quot;com.intellij.air.settings&quot;,
-    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
-    &quot;ts.external.directory.path&quot;: &quot;/home/julian/projects/privat/aur-builder/web/node_modules/typescript/lib&quot;,
-    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
+  <component name="PropertiesComponent"><![CDATA[{
+  "keyToString": {
+    "Cargo.All Tests.executor": "Run",
+    "Cargo.Build `Run notifier`.executor": "Run",
+    "Cargo.Build `Run server`.executor": "Run",
+    "Cargo.Run notifier.executor": "Run",
+    "Cargo.Run server.executor": "Run",
+    "Cargo.Run web.executor": "Run",
+    "Cargo.Run worker.executor": "Run",
+    "CidrDebugProfileConversion": "true",
+    "Docker.docker-compose.yaml.rabbitmq: Compose Deployment.executor": "Run",
+    "ModuleVcsDetector.initialDetectionPerformed": "true",
+    "RunOnceActivity.MCP Project settings loaded": "true",
+    "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
+    "RunOnceActivity.git.unshallow": "true",
+    "RunOnceActivity.rust.reset.selective.auto.import": "true",
+    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "SHELLCHECK.PATH": "/home/julian/.local/share/JetBrains/RustRover2025.1/Shell Script/shellcheck",
+    "codeWithMe.voiceChat.enabledByDefault": "false",
+    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
+    "copilot.chat.legacySessionMetadata.migrated": "true",
+    "dart.analysis.tool.window.visible": "false",
+    "git-widget-placeholder": "#21 on feat/nuxt-webapp",
+    "javascript.preferred.runtime.type.id": "node",
+    "junie.onboarding.icon.badge.shown": "true",
+    "last_opened_file_path": "/workspaces/aur-builder",
+    "node.js.detected.package.eslint": "true",
+    "node.js.detected.package.tslint": "true",
+    "node.js.selected.package.eslint": "(autodetect)",
+    "node.js.selected.package.tslint": "(autodetect)",
+    "nodejs_package_manager_path": "npm",
+    "npm.dev (1).executor": "Run",
+    "npm.dev.executor": "Run",
+    "org.rust.cargo.project.model.PROJECT_DISCOVERY": "true",
+    "org.rust.cargo.project.model.impl.CargoExternalSystemProjectAware.subscribe.first.balloon": "",
+    "org.rust.first.attach.projects": "true",
+    "settings.editor.selected.configurable": "com.intellij.air.settings",
+    "studio.ml.bot.history.legacyLocationsMigrated": "true",
+    "to.speed.mode.migration.done": "true",
+    "ts.external.directory.path": "/home/julian/projects/privat/aur-builder/web/node_modules/typescript/lib",
+    "vue.rearranger.settings.migration": "true"
   },
-  &quot;keyToStringList&quot;: {
-    &quot;DatabaseDriversLRU&quot;: [
-      &quot;sqlite&quot;
+  "keyToStringList": {
+    "DatabaseDriversLRU": [
+      "sqlite"
     ]
   }
-}</component>
+}]]></component>
   <component name="RecentsManager">
     <key name="CopyFile.RECENT_KEYS">
       <recent name="$PROJECT_DIR$" />
@@ -453,6 +451,7 @@
       <workItem from="1794469934631" duration="3695000" />
       <workItem from="1794652345893" duration="1773000" />
       <workItem from="1794858957821" duration="2000" />
+      <workItem from="1796246553558" duration="433000" />
     </task>
     <task id="LOCAL-00001" summary="ci">
       <option name="closed" value="true" />
@@ -664,7 +663,6 @@
     </option>
   </component>
   <component name="VcsManagerConfiguration">
-    <MESSAGE value="ci: rename harbor image for builder container" />
     <MESSAGE value="fix: make sleep duration configurable" />
     <MESSAGE value="fix: mail template do not show image alt if it cannot be loaded" />
     <MESSAGE value="fix: improver error messages in log" />
@@ -689,7 +687,8 @@
     <MESSAGE value="feat: refactor into nuxt webapp&#10;&#10;- Add devcontainer documentation to development guide&#10;- Fix OIDC callback to preserve full authorization response query string&#10;  for issuer validation (RFC 9207)&#10;- Add test for mismatched authorization response issuer rejection&#10;- Ignore devcontainer state and cache directories in git and docker" />
     <MESSAGE value="feat: add devcontainer setup with full local stack&#10;&#10;Add .devcontainer with Docker Compose services for Keycloak,  &#10;RabbitMQ, Mailpit, Garage S3, PostgreSQL, and Caddy reverse proxy  &#10;with local TLS certificates. Include bootstrap script, test users,  &#10;and OIDC realm configuration.&#10;&#10;Fix OIDC callback to preserve the full authorization response query  &#10;string so the issuer parameter required by RFC 9207 is passed through  &#10;to the token grant. Add a test for mismatched issuer rejection.&#10;&#10;Update .gitignore and .dockerignore to exclude devcontainer state  &#10;and cache directories. Add devcontainer section to development docs." />
     <MESSAGE value="fix: security hardening" />
-    <option name="LAST_COMMIT_MESSAGE" value="fix: security hardening" />
+    <MESSAGE value="build: sync package databases before installs" />
+    <option name="LAST_COMMIT_MESSAGE" value="build: sync package databases before installs" />
   </component>
   <component name="XDebuggerManager">
     <watches-manager>
