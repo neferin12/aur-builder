@@ -26,7 +26,11 @@
     </cargoProject>
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="30df73c6-6061-4a44-ad67-d8c0fc6fb8e8" name="Changes" comment="build: sync package databases before installs" />
+    <list default="true" id="30df73c6-6061-4a44-ad67-d8c0fc6fb8e8" name="Changes" comment="build: sync package databases before installs">
+      <change beforePath="$PROJECT_DIR$/.github/workflows/docker.yml" beforeDir="false" afterPath="$PROJECT_DIR$/.github/workflows/docker.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docker-compose.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/docker-compose.yaml" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
@@ -123,23 +127,23 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0" />
-      <entry key="S2" value="1.00000000002126" />
-      <entry key="S5" value="1.0001173286880995" />
-      <entry key="S10" value="1.0214030352577503" />
-      <entry key="S30" value="1.7051248972070465" />
-      <entry key="S60" value="3.072595815062137" />
-      <entry key="M2" value="7.126724754713013" />
-      <entry key="M5" value="26.758559814145684" />
-      <entry key="M10" value="62.19887647617016" />
-      <entry key="M15" value="87.50862442304448" />
-      <entry key="M30" value="126.63265867261391" />
-      <entry key="H1" value="154.0072430081549" />
-      <entry key="H2" value="176.81539857152933" />
-      <entry key="H4" value="229.1265117692653" />
-      <entry key="D1" value="625.4763285412963" />
-      <entry key="W1" value="898.3763267401586" />
+      <entry key="MS100" value="1.0354095316514924" />
+      <entry key="MS500" value="1.6495947376484676" />
+      <entry key="S2" value="2.9204274954372895" />
+      <entry key="S5" value="4.654046320277303" />
+      <entry key="S10" value="7.252341102410478" />
+      <entry key="S30" value="13.364663543477985" />
+      <entry key="S60" value="19.917921614979015" />
+      <entry key="M2" value="28.526983187006294" />
+      <entry key="M5" value="46.740787962010046" />
+      <entry key="M10" value="78.82693822129167" />
+      <entry key="M15" value="105.37639977433558" />
+      <entry key="M30" value="151.51215442834274" />
+      <entry key="H1" value="186.85369546371663" />
+      <entry key="H2" value="215.18170479649024" />
+      <entry key="H4" value="270.19818477815414" />
+      <entry key="D1" value="669.2808361588849" />
+      <entry key="W1" value="943.9275459728814" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
@@ -161,23 +165,23 @@
       <entry key="W1" value="0.0" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="3.793413561606016E-7" />
-      <entry key="MS500" value="0.05197638114843164" />
-      <entry key="S2" value="0.47747595897103245" />
-      <entry key="S5" value="0.7441131131195518" />
-      <entry key="S10" value="0.8821529231771715" />
-      <entry key="S30" value="1.6356063774998737" />
-      <entry key="S60" value="3.022014541899888" />
-      <entry key="M2" value="7.093642545948003" />
-      <entry key="M5" value="26.741441303513398" />
-      <entry key="M10" value="62.18816668797211" />
-      <entry key="M15" value="87.50050272613137" />
-      <entry key="M30" value="126.62783579940816" />
-      <entry key="H1" value="154.00456376995243" />
-      <entry key="H2" value="176.81396890602775" />
-      <entry key="H4" value="229.1257259473316" />
-      <entry key="D1" value="625.4761202949612" />
-      <entry key="W1" value="898.3762903273326" />
+      <entry key="MS100" value="1.007096202377887" />
+      <entry key="MS500" value="1.6404113633168182" />
+      <entry key="S2" value="2.9162183042444014" />
+      <entry key="S5" value="4.651307861552084" />
+      <entry key="S10" value="7.2501733414251115" />
+      <entry key="S30" value="13.36315659172956" />
+      <entry key="S60" value="19.915480499521536" />
+      <entry key="M2" value="28.52148577970417" />
+      <entry key="M5" value="46.73227526168571" />
+      <entry key="M10" value="78.81903749582851" />
+      <entry key="M15" value="105.36956652931879" />
+      <entry key="M30" value="151.50752376064938" />
+      <entry key="H1" value="186.85094560875467" />
+      <entry key="H2" value="215.18018833597256" />
+      <entry key="H4" value="270.19734190083614" />
+      <entry key="D1" value="669.2806163293657" />
+      <entry key="W1" value="943.9275078180827" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -216,7 +220,7 @@
     "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
     "copilot.chat.legacySessionMetadata.migrated": "true",
     "dart.analysis.tool.window.visible": "false",
-    "git-widget-placeholder": "#21 on feat/nuxt-webapp",
+    "git-widget-placeholder": "main",
     "javascript.preferred.runtime.type.id": "node",
     "junie.onboarding.icon.badge.shown": "true",
     "last_opened_file_path": "/workspaces/aur-builder",
