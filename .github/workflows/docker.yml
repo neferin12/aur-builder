@@ -56,6 +56,36 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Extract Docker metadata for build-egress
+        id: meta-build-egress
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/neferin12/aur-builder-build-egress
+          tags: |
+            type=ref,event=branch
+            type=ref,event=pr
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=semver,pattern={{major}}
+
+      - name: Build and push build-egress image
+        id: build-and-push-build-egress
+        uses: docker/build-push-action@v6
+        with:
+          context: ./build-egress
+          push: ${{ github.event_name != 'pull_request' }}
+          sbom: true
+          provenance: mode=max
+          tags: ${{ steps.meta-build-egress.outputs.tags }}
+          labels: ${{ steps.meta-build-egress.outputs.labels }}
+
+      - name: Sign the published build-egress image
+        if: ${{ github.event_name != 'pull_request' }}
+        env:
+          TAGS: ${{ steps.meta-build-egress.outputs.tags }}
+          DIGEST: ${{ steps.build-and-push-build-egress.outputs.digest }}
+        run: echo "${TAGS}" | xargs -I {} cosign sign --yes {}@${DIGEST}
+
       # Login against a Docker registry except on PR
       # https://github.com/docker/login-action
       - name: Log into registry harbor.pollinger.dev
